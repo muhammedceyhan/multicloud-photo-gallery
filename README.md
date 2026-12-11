@@ -4,6 +4,7 @@ Users sign in with Microsoft Entra ID, upload photos and browse their private ga
 The web front end and the database run on **Google Cloud (Firebase)**; the API, file
 storage and the event-driven thumbnail function run on **AWS**.
 
+**Live app:** https://cloud-gallery-hupb7r.web.app  
 **Demo video:** _link to be added (YouTube unlisted / Google Drive)_
 
 ## Architecture
