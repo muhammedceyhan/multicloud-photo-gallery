@@ -1,0 +1,65 @@
+name: Destroy
+
+# Manual only. Tears down both application stacks (not bootstrap) after the demo.
+on:
+  workflow_dispatch:
+    inputs:
+      confirm:
+        description: 'Type "destroy" to confirm'
+        required: true
+
+permissions:
+  contents: read
+  id-token: write
+
+concurrency:
+  group: deploy
+  cancel-in-progress: false
+
+env:
+  ARM_USE_OIDC: "true"
+  ARM_TENANT_ID: ${{ vars.ENTRA_TENANT_ID }}
+  ARM_CLIENT_ID: ${{ vars.ENTRA_CLIENT_ID }}
+  TF_VAR_gcp_project_id: ${{ vars.GCP_PROJECT_ID }}
+  TF_VAR_aws_region: ${{ vars.AWS_REGION }}
+  TF_VAR_tfstate_bucket: ${{ vars.TFSTATE_BUCKET }}
+  TF_VAR_entra_tenant_id: ${{ vars.ENTRA_TENANT_ID }}
+  TF_VAR_entra_external_subdomain: ${{ vars.ENTRA_EXTERNAL_SUBDOMAIN }}
+  TF_IN_AUTOMATION: "true"
+
+jobs:
+  destroy:
+    if: inputs.confirm == 'destroy'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+      - uses: hashicorp/setup-terraform@v3
+      - uses: aws-actions/configure-aws-credentials@v5
+        with:
+          role-to-assume: ${{ vars.AWS_ROLE_ARN }}
+          aws-region: ${{ vars.AWS_REGION }}
+      - uses: google-github-actions/auth@v2
+        with:
+          workload_identity_provider: ${{ vars.GCP_WIF_PROVIDER }}
+          service_account: ${{ vars.GCP_SERVICE_ACCOUNT }}
+      - name: Lambda package dependencies
+        run: npm ci --omit=dev --prefix app/backend
+
+      # AWS first: it reads the Google Cloud stack's outputs.
+      - name: Destroy AWS + Entra ID
+        working-directory: infra/aws
+        run: |
+          terraform init -input=false \
+            -backend-config="bucket=${{ vars.TFSTATE_BUCKET }}" \
+            -backend-config="region=${{ vars.AWS_REGION }}"
+          terraform destroy -input=false -auto-approve
+      - name: Destroy Google Cloud
+        working-directory: infra/gcp
+        run: |
+          terraform init -input=false \
+            -backend-config="bucket=${{ vars.TFSTATE_BUCKET }}" \
+            -backend-config="region=${{ vars.AWS_REGION }}"
+          terraform destroy -input=false -auto-approve

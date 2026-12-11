@@ -1,0 +1,110 @@
+name: Deploy
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  id-token: write # OIDC to AWS, Google Cloud and Entra ID; no stored credentials
+
+concurrency:
+  group: deploy
+  cancel-in-progress: false
+
+env:
+  ARM_USE_OIDC: "true"
+  ARM_TENANT_ID: ${{ vars.ENTRA_TENANT_ID }}
+  ARM_CLIENT_ID: ${{ vars.ENTRA_CLIENT_ID }}
+  TF_VAR_gcp_project_id: ${{ vars.GCP_PROJECT_ID }}
+  TF_VAR_aws_region: ${{ vars.AWS_REGION }}
+  TF_VAR_tfstate_bucket: ${{ vars.TFSTATE_BUCKET }}
+  TF_VAR_entra_tenant_id: ${{ vars.ENTRA_TENANT_ID }}
+  TF_VAR_entra_external_subdomain: ${{ vars.ENTRA_EXTERNAL_SUBDOMAIN }}
+  TF_IN_AUTOMATION: "true"
+
+jobs:
+  infrastructure:
+    runs-on: ubuntu-latest
+    outputs:
+      hosting_site_id: ${{ steps.gcp.outputs.hosting_site_id }}
+      api_base_url: ${{ steps.aws.outputs.api_base_url }}
+      entra_authority: ${{ steps.aws.outputs.entra_authority }}
+      spa_client_id: ${{ steps.aws.outputs.spa_client_id }}
+      api_scope: ${{ steps.aws.outputs.api_scope }}
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+      - uses: hashicorp/setup-terraform@v3
+        with:
+          terraform_wrapper: false
+      - uses: aws-actions/configure-aws-credentials@v5
+        with:
+          role-to-assume: ${{ vars.AWS_ROLE_ARN }}
+          aws-region: ${{ vars.AWS_REGION }}
+      - uses: google-github-actions/auth@v2
+        with:
+          workload_identity_provider: ${{ vars.GCP_WIF_PROVIDER }}
+          service_account: ${{ vars.GCP_SERVICE_ACCOUNT }}
+
+      # Google Cloud first: the AWS stack reads its outputs (web URL, SA key).
+      - name: Apply Google Cloud
+        id: gcp
+        working-directory: infra/gcp
+        run: |
+          terraform init -input=false \
+            -backend-config="bucket=${{ vars.TFSTATE_BUCKET }}" \
+            -backend-config="region=${{ vars.AWS_REGION }}"
+          terraform apply -input=false -auto-approve
+          echo "hosting_site_id=$(terraform output -raw hosting_site_id)" >> "$GITHUB_OUTPUT"
+
+      # Installs the Lambda runtime dependencies on linux/x64 (sharp binary).
+      - name: Lambda package dependencies
+        run: npm ci --omit=dev --prefix app/backend
+
+      # Also deploys the Lambda code (zip built by Terraform from app/backend).
+      - name: Apply AWS + Entra ID
+        id: aws
+        working-directory: infra/aws
+        run: |
+          terraform init -input=false \
+            -backend-config="bucket=${{ vars.TFSTATE_BUCKET }}" \
+            -backend-config="region=${{ vars.AWS_REGION }}"
+          terraform apply -input=false -auto-approve
+          for o in api_base_url entra_authority spa_client_id api_scope; do
+            echo "$o=$(terraform output -raw $o)" >> "$GITHUB_OUTPUT"
+          done
+
+  web:
+    needs: infrastructure
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+      - name: Build front end
+        working-directory: app/frontend
+        env:
+          VITE_ENTRA_AUTHORITY: ${{ needs.infrastructure.outputs.entra_authority }}
+          VITE_SPA_CLIENT_ID: ${{ needs.infrastructure.outputs.spa_client_id }}
+          VITE_API_SCOPE: ${{ needs.infrastructure.outputs.api_scope }}
+          VITE_API_BASE_URL: ${{ needs.infrastructure.outputs.api_base_url }}
+          VITE_GA_MEASUREMENT_ID: ${{ vars.GA_MEASUREMENT_ID }}
+        run: |
+          npm ci
+          npm run build
+      - uses: google-github-actions/auth@v2
+        with:
+          workload_identity_provider: ${{ vars.GCP_WIF_PROVIDER }}
+          service_account: ${{ vars.GCP_SERVICE_ACCOUNT }}
+      - name: Deploy to Firebase Hosting
+        working-directory: app/frontend
+        run: |
+          jq --arg site "${{ needs.infrastructure.outputs.hosting_site_id }}" '.hosting.site = $site' firebase.json > firebase.deploy.json
+          npx --yes firebase-tools@15.39.0 deploy --only hosting \
+            --config firebase.deploy.json \
+            --project "${{ vars.GCP_PROJECT_ID }}" --non-interactive

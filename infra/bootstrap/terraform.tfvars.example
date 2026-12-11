@@ -1,0 +1,5 @@
+gcp_project_id  = "cloud-gallery-12345"
+entra_tenant_id = "00000000-0000-0000-0000-000000000000"
+github_owner    = "your-github-user"
+github_repo     = "multicloud-photo-gallery"
+budget_email    = "you@example.com"

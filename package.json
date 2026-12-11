@@ -1,0 +1,13 @@
+{
+  "name": "multicloud-photo-gallery",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "lint": "eslint app"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "eslint": "^10.16.0",
+    "globals": "^17.15.0"
+  }
+}
