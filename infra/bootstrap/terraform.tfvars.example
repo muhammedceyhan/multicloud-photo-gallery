@@ -3,3 +3,7 @@ entra_tenant_id = "00000000-0000-0000-0000-000000000000"
 github_owner    = "your-github-user"
 github_repo     = "multicloud-photo-gallery"
 budget_email    = "you@example.com"
+
+# Newer repositories use the immutable subject format; copy sub_claim_prefix from:
+#   gh api repos/<owner>/<repo>/actions/oidc/customization/sub
+# github_subject_prefix = "repo:<owner>@<owner-id>/<repo>@<repo-id>"

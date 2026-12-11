@@ -33,6 +33,12 @@ variable "github_repo" {
   default = "multicloud-photo-gallery"
 }
 
+variable "github_subject_prefix" {
+  type        = string
+  description = "sub_claim_prefix from GET /repos/{owner}/{repo}/actions/oidc/customization/sub; empty = classic repo:<owner>/<repo>."
+  default     = ""
+}
+
 variable "budget_email" {
   type        = string
   description = "Address that receives the AWS budget alerts."

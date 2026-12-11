@@ -39,8 +39,11 @@ data "aws_caller_identity" "current" {}
 locals {
   github_repo_full = "${var.github_owner}/${var.github_repo}"
   # Subjects GitHub puts in its OIDC token: PR runs and pushes to main.
+  # Prefix as returned by GET /repos/{owner}/{repo}/actions/oidc/customization/sub
+  # (immutable form "repo:<owner>@<owner-id>/<repo>@<repo-id>" on newer repos).
+  github_sub_prefix = coalesce(var.github_subject_prefix, "repo:${local.github_repo_full}")
   github_subjects = {
-    pr   = "repo:${local.github_repo_full}:pull_request"
-    main = "repo:${local.github_repo_full}:ref:refs/heads/main"
+    pr   = "${local.github_sub_prefix}:pull_request"
+    main = "${local.github_sub_prefix}:ref:refs/heads/main"
   }
 }
