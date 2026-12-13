@@ -149,7 +149,15 @@ Prerequisites: an AWS account, a Google account, a Microsoft Entra tenant where 
 
 A USD 5 AWS budget (80 % actual, 100 % forecast) is created by the very first `terraform apply`.
 
-**Actual cost screenshots:** _to be added (`docs/cost-aws.png`, `docs/cost-gcp.png`)_
+**Actual cost screenshots:**
+
+AWS: $0.09 month-to-date across both projects, fully covered by Free Tier credits; amount due $0.00.
+
+![AWS billing](docs/aws_cost.png)
+
+Firebase (Google Cloud): Spark plan, "No-cost"; Firestore and Hosting usage well under 1 % of the free quotas.
+
+![Firebase usage and billing](docs/firebase_cost.png)
 
 ## What I would improve
 
