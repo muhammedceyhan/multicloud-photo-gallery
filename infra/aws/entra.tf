@@ -26,6 +26,11 @@ resource "azuread_application" "api" {
       user_consent_description   = "Allows the app to read and upload your photos."
     }
   }
+
+  # Managed by azuread_application_identifier_uri.api below.
+  lifecycle {
+    ignore_changes = [identifier_uris]
+  }
 }
 
 resource "azuread_application_identifier_uri" "api" {
