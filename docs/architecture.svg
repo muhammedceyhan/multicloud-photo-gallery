@@ -1,0 +1,208 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1560" height="930" viewBox="0 0 1560 930" font-family="Helvetica Neue, Helvetica, Arial, sans-serif" xmlns:c2pa="http://c2pa.org/manifest">
+  <defs>
+    <marker id="ag" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#374151"/></marker>
+    <marker id="ap" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#7C3AED"/></marker>
+    <marker id="ab" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#2563EB"/></marker>
+    <style>
+      .h{font-size:13.5px;font-weight:700;fill:#111827}
+      .t{font-size:11.5px;fill:#4B5563}
+      .z{font-size:14px;font-weight:700}
+      .zs{font-size:11.5px;fill:#6B7280}
+      .l{font-size:11px;fill:#1F2937;font-weight:600;paint-order:stroke;stroke:#fff;stroke-width:4px;stroke-linejoin:round}
+      .lp{font-size:11.5px;fill:#6D28D9;font-weight:700;paint-order:stroke;stroke:#fff;stroke-width:4px;stroke-linejoin:round}
+      .lb{font-size:11.5px;fill:#1D4ED8;font-weight:700;paint-order:stroke;stroke:#fff;stroke-width:4px;stroke-linejoin:round}
+      .box{fill:#fff;stroke:#9CA3AF;stroke-width:1.2}
+      .ar{fill:none;stroke:#374151;stroke-width:1.6}
+    </style>
+  </defs>
+
+  <rect width="1560" height="930" fill="#ffffff"/>
+
+  <!-- Title -->
+  <text x="30" y="40" font-size="23" font-weight="700" fill="#111827">Cloud Gallery — multi-cloud photo gallery</text>
+  <text x="30" y="64" font-size="13" fill="#6B7280">Microsoft Entra ID sign-in · Google Cloud: web + database · AWS: API, storage, event-driven function</text>
+
+  <!-- Zones -->
+  <rect x="250" y="225" width="400" height="405" rx="12" fill="#EEF4FE" stroke="#4285F4" stroke-width="1.5"/>
+  <text x="266" y="249" class="z" fill="#1A56C4">Google Cloud · Firebase Spark plan</text>
+  <text x="634" y="249" class="zs" text-anchor="end">no billing account → $0</text>
+
+  <rect x="720" y="90" width="820" height="550" rx="12" fill="#FFF6EB" stroke="#FF9900" stroke-width="1.5"/>
+  <text x="736" y="114" class="z" fill="#B45309">AWS · eu-north-1</text>
+  <text x="1524" y="114" class="zs" text-anchor="end">free tier</text>
+
+  <!-- Entra -->
+  <rect x="250" y="90" width="390" height="105" rx="12" fill="#E8F3FC" stroke="#0078D4" stroke-width="1.5"/>
+  <text x="266" y="114" class="z" fill="#005A9E">Microsoft Entra ID</text>
+  <text x="624" y="114" class="zs" text-anchor="end">no Azure subscription</text>
+  <text x="266" y="136" class="t">App registrations (created by Terraform):</text>
+  <text x="266" y="155" class="t">• photogallery-api — exposes scope Photos.ReadWrite</text>
+  <text x="266" y="173" class="t">• photogallery-spa — public client (PKCE), redirect URI</text>
+
+  <!-- User -->
+  <rect x="30" y="300" width="170" height="130" rx="12" fill="#F3F4F6" stroke="#6B7280" stroke-width="1.3"/>
+  <circle cx="115" cy="335" r="13" fill="none" stroke="#374151" stroke-width="1.8"/>
+  <path d="M93,372 Q115,345 137,372" fill="none" stroke="#374151" stroke-width="1.8"/>
+  <text x="115" y="398" class="h" text-anchor="middle">User / browser</text>
+  <text x="115" y="416" class="t" text-anchor="middle">runs the SPA</text>
+
+  <!-- Firebase Hosting -->
+  <rect x="280" y="270" width="340" height="88" rx="8" class="box"/>
+  <text x="296" y="292" class="h">Firebase Hosting</text>
+  <text x="296" y="311" class="t">React + Vite SPA over HTTPS (global CDN)</text>
+  <text x="296" y="328" class="t">MSAL.js sign-in · gtag (GA4)</text>
+  <text x="296" y="345" class="t">CORS: only this origin may call the API</text>
+
+  <!-- GA4 -->
+  <rect x="280" y="385" width="340" height="52" rx="8" fill="#fff" stroke="#9CA3AF" stroke-width="1.2" stroke-dasharray="5 4"/>
+  <text x="296" y="406" class="h">Google Analytics 4</text>
+  <text x="296" y="425" class="t">custom events: login · upload_photo · delete_photo</text>
+
+  <!-- Firestore -->
+  <rect x="280" y="470" width="340" height="140" rx="8" class="box"/>
+  <text x="296" y="493" class="h">Firestore (native mode)</text>
+  <text x="296" y="513" class="t">users/{oid}/photos/{id}</text>
+  <text x="296" y="531" class="t">status: uploading → ready · width · height</text>
+  <text x="296" y="560" class="t">Security rules: deny ALL direct client access</text>
+  <text x="296" y="578" class="t">Only the AWS Lambdas read / write here</text>
+
+  <!-- API Gateway -->
+  <rect x="760" y="140" width="250" height="160" rx="8" class="box"/>
+  <text x="776" y="163" class="h">API Gateway (HTTP API)</text>
+  <text x="776" y="183" class="t">JWT authorizer checks:</text>
+  <text x="776" y="201" class="t">• signature (Entra JWKS)</text>
+  <text x="776" y="218" class="t">• issuer · audience · expiry</text>
+  <text x="776" y="235" class="t">• scope Photos.ReadWrite</text>
+  <text x="776" y="262" class="t" fill="#B91C1C">no / invalid token → 401,</text>
+  <text x="776" y="279" class="t" fill="#B91C1C">Lambda is never invoked</text>
+
+  <!-- S3 -->
+  <rect x="760" y="340" width="250" height="120" rx="8" class="box"/>
+  <text x="776" y="363" class="h">Amazon S3 (private bucket)</text>
+  <text x="776" y="382" class="t">photogallery-uploads-…</text>
+  <text x="776" y="400" class="t">uploads/ · thumbnails/</text>
+  <text x="776" y="418" class="t">Block all public access: On</text>
+  <text x="776" y="436" class="t">access only via pre-signed URLs</text>
+
+  <!-- Lambda group -->
+  <rect x="1090" y="130" width="270" height="350" rx="10" fill="none" stroke="#D97706" stroke-width="1.2" stroke-dasharray="6 4"/>
+  <text x="1104" y="150" font-size="11.5" font-weight="700" fill="#B45309">AWS Lambda · Node 22</text>
+
+  <rect x="1110" y="160" width="230" height="92" rx="8" class="box"/>
+  <text x="1126" y="183" class="h">Lambda: api</text>
+  <text x="1126" y="202" class="t">POST /photos · GET /photos</text>
+  <text x="1126" y="220" class="t">DELETE /photos/{id}</text>
+  <text x="1126" y="238" class="t">user id = verified oid claim</text>
+
+  <rect x="1110" y="370" width="230" height="92" rx="8" class="box"/>
+  <text x="1126" y="393" class="h">Lambda: thumbnail</text>
+  <text x="1126" y="412" class="t">trigger: S3 ObjectCreated</text>
+  <text x="1126" y="430" class="t">Sharp → 320 px WebP</text>
+  <text x="1126" y="448" class="t">sets Firestore status = ready</text>
+
+  <!-- Secrets Manager -->
+  <rect x="1400" y="250" width="125" height="122" rx="8" class="box"/>
+  <text x="1412" y="272" class="h">Secrets</text>
+  <text x="1412" y="289" class="h">Manager</text>
+  <text x="1412" y="309" class="t">photogallery/</text>
+  <text x="1412" y="325" class="t">gcp-firestore-key</text>
+  <text x="1412" y="347" class="t">read at runtime</text>
+  <text x="1412" y="363" class="t">via IAM only</text>
+
+  <!-- ===== Arrows ===== -->
+  <!-- 1 sign in -->
+  <path d="M115,300 L115,140 L248,140" class="ar" marker-end="url(#ag)"/>
+  <text x="124" y="132" class="l">① sign in (MSAL)</text>
+  <text x="124" y="157" class="l">auth code + PKCE</text>
+
+  <!-- HTTPS to hosting -->
+  <path d="M200,320 L278,320" class="ar" marker-end="url(#ag)"/>
+  <text x="239" y="312" class="l" text-anchor="middle">HTTPS</text>
+
+  <!-- 2 bearer token -->
+  <path d="M620,290 L758,290" class="ar" marker-end="url(#ag)"/>
+  <text x="690" y="282" class="l" text-anchor="middle">② Bearer token</text>
+
+  <!-- JWKS -->
+  <path d="M760,165 L642,165" class="ar" stroke-dasharray="5 3" marker-end="url(#ag)"/>
+  <text x="700" y="157" class="l" text-anchor="middle">signing keys (JWKS)</text>
+
+  <!-- 3 invoke -->
+  <path d="M1010,205 L1108,205" class="ar" marker-end="url(#ag)"/>
+  <text x="1060" y="197" class="l" text-anchor="middle">③ invoke</text>
+
+  <!-- pre-sign -->
+  <path d="M1110,235 L1050,235 L1050,380 L1012,380" class="ar" marker-end="url(#ag)"/>
+  <text x="1045" y="324" class="l" text-anchor="end">pre-sign (5 min)</text>
+
+  <!-- 5 event -->
+  <path d="M1010,430 L1108,430" class="ar" stroke="#B45309" marker-end="url(#ag)"/>
+  <text x="1060" y="422" class="l" text-anchor="middle">⑤ event</text>
+
+  <!-- secrets -->
+  <path d="M1360,310 L1398,310" class="ar" marker-end="url(#ag)"/>
+
+  <!-- GA4 events -->
+  <path d="M450,358 L450,383" class="ar" stroke-dasharray="4 3" marker-end="url(#ag)"/>
+
+  <!-- 4 direct upload -->
+  <path d="M200,410 L225,410 L225,665 L885,665 L885,462" fill="none" stroke="#2563EB" stroke-width="2" marker-end="url(#ab)"/>
+  <text x="555" y="659" class="lb" text-anchor="middle">④ PUT photo straight to S3 with the pre-signed URL (the file never passes through the API)</text>
+
+  <!-- 6 cross-cloud -->
+  <path d="M1225,480 L1225,545 L622,545" fill="none" stroke="#fff" stroke-width="8"/>
+  <path d="M1225,480 L1225,545 L622,545" fill="none" stroke="#7C3AED" stroke-width="2.4" marker-end="url(#ap)"/>
+  <text x="905" y="537" class="lp">⑥ AWS → Google Cloud: Lambdas read / write Firestore</text>
+  <text x="905" y="562" class="lp" font-weight="600">GCP service account, role datastore.user only</text>
+
+  <!-- ===== Delivery ===== -->
+  <line x1="30" y1="695" x2="1530" y2="695" stroke="#E5E7EB" stroke-width="1.5"/>
+  <text x="30" y="722" font-size="15" font-weight="700" fill="#111827">Delivery · Terraform + GitHub Actions</text>
+  <text x="300" y="722" font-size="12.5" fill="#6B7280">OIDC everywhere — the GitHub Secrets tab is empty</text>
+
+  <g>
+    <rect x="30" y="738" width="240" height="140" rx="8" class="box"/>
+    <text x="46" y="761" class="h">Pull request → pr.yml</text>
+    <text x="46" y="782" class="t">lint · unit tests · frontend build</text>
+    <text x="46" y="800" class="t">terraform fmt / validate</text>
+    <text x="46" y="818" class="t">terraform plan for GCP + AWS</text>
+    <text x="46" y="836" class="t">→ plan posted as a PR comment</text>
+
+    <rect x="310" y="738" width="260" height="140" rx="8" class="box"/>
+    <text x="326" y="761" class="h">Merge to main → deploy.yml</text>
+    <text x="326" y="782" class="t">1. terraform apply infra/gcp</text>
+    <text x="326" y="800" class="t">2. terraform apply infra/aws</text>
+    <text x="326" y="818" class="t">    (also ships the Lambda code)</text>
+    <text x="326" y="836" class="t">3. vite build → firebase deploy</text>
+    <text x="326" y="862" class="t">destroy.yml tears everything down</text>
+
+    <rect x="610" y="738" width="270" height="140" rx="8" class="box"/>
+    <text x="626" y="761" class="h">OIDC login, no stored keys</text>
+    <text x="626" y="782" class="t">AWS → IAM role</text>
+    <text x="626" y="800" class="t">Google Cloud → Workload Identity Fed.</text>
+    <text x="626" y="818" class="t">Entra → federated credential</text>
+    <text x="626" y="844" class="t">trusted only for main and pull</text>
+    <text x="626" y="862" class="t">requests of this repository</text>
+
+    <rect x="920" y="738" width="320" height="140" rx="8" class="box"/>
+    <text x="936" y="761" class="h">Terraform stacks (infra/)</text>
+    <text x="936" y="782" class="t">bootstrap — run once from a laptop:</text>
+    <text x="936" y="799" class="t">    state bucket, CI identities, $5 budget</text>
+    <text x="936" y="818" class="t">gcp — Firestore, rules, Hosting, service acct.</text>
+    <text x="936" y="836" class="t">aws — API GW, Lambdas, S3, secret, Entra apps</text>
+    <text x="936" y="862" class="t">aws reads gcp outputs (terraform_remote_state)</text>
+
+    <rect x="1280" y="738" width="250" height="140" rx="8" class="box"/>
+    <text x="1296" y="761" class="h">Remote state in S3</text>
+    <text x="1296" y="782" class="t">photogallery-tfstate-…</text>
+    <text x="1296" y="800" class="t">one state file per stack</text>
+    <text x="1296" y="818" class="t">native S3 state locking</text>
+    <text x="1296" y="836" class="t">private · encrypted · versioned</text>
+  </g>
+  <path d="M270,808 L308,808" class="ar" marker-end="url(#ag)"/>
+  <path d="M570,808 L608,808" class="ar" marker-end="url(#ag)"/>
+  <path d="M880,808 L918,808" class="ar" marker-end="url(#ag)"/>
+  <path d="M1240,808 L1278,808" class="ar" marker-end="url(#ag)"/>
+
+  <text x="30" y="912" font-size="12.5" fill="#4B5563">Cost: estimated &lt; $0.50 / month (Secrets Manager is the only paid item) · $5 AWS budget alarm · the Google Cloud project has no billing account, so it cannot be charged</text>
+<metadata><c2pa:manifest>AAAWgmp1bWIAAAAeanVtZGMycGEAEQAQgAAAqgA4m3EDYzJwYQAAABZcanVtYgAAAEdqdW1kYzJtYQARABCAAACqADibcQN1cm46YzJwYTplNGUxODJjNi0xODY2LTQ2MTItYjRmYy1iMzA3NDRlMzlkMmYAAAADl2p1bWIAAAApanVtZGMyYXMAEQAQgAAAqgA4m3EDYzJwYS5hc3NlcnRpb25zAAAAALxqdW1iAAAARGp1bWRjYm9yABEAEIAAAKoAOJtxE2MycGEuaW5ncmVkaWVudC52MwAAAAAYYzJzaNNYTuB7rHF7I26c8muCVmoAAABwY2JvcqNpZGM6Zm9ybWF0bWltYWdlL3N2Zyt4bWxqaW5zdGFuY2VJRHgseG1wOmlpZDowMzk2YjZiNS01NWI3LTRjZmUtOTI2Zi1jYzQ5MTk4MGYyNmFscmVsYXRpb25zaGlwaHBhcmVudE9mAAAB4mp1bWIAAABBanVtZGNib3IAEQAQgAAAqgA4m3ETYzJwYS5hY3Rpb25zLnYyAAAAABhjMnNoB/d5DC+ZuVS/6sKTKhJgIAAAAZljYm9yomdhY3Rpb25zgqJmYWN0aW9ua2MycGEub3BlbmVkanBhcmFtZXRlcnOha2luZ3JlZGllbnRzgaJjdXJseC1zZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmluZ3JlZGllbnQudjNkaGFzaFgg71YMbI1mlcmL04+zOLnohhvt5Prx9Us5KtHvRvXxhIekZmFjdGlvbngdY29tLmFudGhyb3BpYy5jbGF1ZGUucHJvdmlkZWRqcGFyYW1ldGVyc6F4H2NvbS5hbnRocm9waWMub3JpZ2luLWNvbmZpZGVuY2VndW5rbm93bmtkZXNjcmlwdGlvbnhmQ2xhdWRlIHByb3ZpZGVkIHRoaXMgZmlsZSBhdCB0aGUgcmVxdWVzdCBvZiBhIHVzZXIgYW5kIG1heSBoYXZlIGNyZWF0ZWQgb3IgbW9kaWZpZWQgdGhlIGZpbGUgY29udGVudHMubXNvZnR3YXJlQWdlbnShZG5hbWVmQ2xhdWRlcmFsbEFjdGlvbnNJbmNsdWRlZPUAAADIanVtYgAAAEBqdW1kY2JvcgARABCAAACqADibcRNjMnBhLmhhc2guZGF0YQAAAAAYYzJzaJUftMZDwRuebwNKRTXfb60AAACAY2JvcqVjYWxnZnNoYTI1NmNwYWRMAAAAAAAAAAAAAAAAZGhhc2hYIKWz/2tpFVo5jSjKrnE9jPVfDq7OTGTvitXV8DbzDsYKZG5hbWVuanVtYmYgbWFuaWZlc3RqZXhjbHVzaW9uc4GiZXN0YXJ0GTCiZmxlbmd0aBkeBAAAAj5qdW1iAAAAJ2p1bWRjMmNsABEAEIAAAKoAOJtxA2MycGEuY2xhaW0udjIAAAACD2Nib3KlY2FsZ2ZzaGEyNTZpc2lnbmF0dXJleE1zZWxmI2p1bWJmPS9jMnBhL3VybjpjMnBhOmU0ZTE4MmM2LTE4NjYtNDYxMi1iNGZjLWIzMDc0NGUzOWQyZi9jMnBhLnNpZ25hdHVyZWppbnN0YW5jZUlEeCx4bXA6aWlkOmZmOWFkNDU5LWIyYjMtNDI0OC05MWJiLTAwOTVjYjg4ZDQ3YXJjcmVhdGVkX2Fzc2VydGlvbnODomN1cmx4LXNlbGYjanVtYmY9YzJwYS5hc3NlcnRpb25zL2MycGEuaW5ncmVkaWVudC52M2RoYXNoWCDvVgxsjWaVyYvTj7M4ueiGG+3k+vH1Szkq0e9G9fGEh6JjdXJseCpzZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmFjdGlvbnMudjJkaGFzaFgg5xkY+Sjh4zodESe/8Cxr95Ex/BYRRKS70CyzgPkWvE6iY3VybHgpc2VsZiNqdW1iZj1jMnBhLmFzc2VydGlvbnMvYzJwYS5oYXNoLmRhdGFkaGFzaFggvhWa4shWZXYRE3MMUSPF1Zz4n/jzxGdCv/YTrIgvPzx0Y2xhaW1fZ2VuZXJhdG9yX2luZm+jZG5hbWVvQW50aHJvcGljIEZpbGVzZ3ZlcnNpb25lMS4wLjBrc3BlY1ZlcnNpb25lMi40LjAAABA4anVtYgAAAChqdW1kYzJjcwARABCAAACqADibcQNjMnBhLnNpZ25hdHVyZQAAABAIY2JvctKEWQISogEmGCFZAgowggIGMIIBjaADAgECAhRA5aAK7sI50L64g/oGQgU9Z1UTADAKBggqhkjOPQQDAzBJMRcwFQYDVQQKEw5BbnRocm9waWMsIFBCQzEuMCwGA1UEAxMlQW50aHJvcGljIENvbnRlbnQgQ3JlZGVudGlhbHMgUm9vdCBDQTAeFw0yNjA4MDcxODQzNTZaFw0yODA4MDYxOTQzNTZaMEQxFzAVBgNVBAoTDkFudGhyb3BpYywgUEJDMSkwJwYDVQQDEyBBbnRocm9waWMgQ2xhdWRlIENvbnRlbnQgU2lnbmluZzBZMBMGByqGSM49AgEGCCqGSM49AwEHA0IABJh6CmvLUBgFFNU0vUKlOVtE6djd17L5SuwX0LemFisBM3dkd/3cyjxFA3Qo5S46fX0/ihY0VZ7mfb9KF703t5OjWDBWMA4GA1UdDwEB/wQEAwIHgDAVBgNVHSUEDjAMBgorBgEEAYPoXgIBMAwGA1UdEwEB/wQCMAAwHwYDVR0jBBgwFoAUzlHiBIFOZFsj+OPEz5o+nMHXXMIwCgYIKoZIzj0EAwMDZwAwZAIwMXMdFJ4BetLLVY7ORuE9noqbbAZOZn/aArXyTwFAZfKrPzxF2vPoJNf1+UCdg1XGAjBwX1zd9WGqYkqmL5SFqw1QySjr1zJfpJM9+1rdDwSPLMOPOjKuiXjoU/pUUeG9RwmhY3BhZFkNngAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAPZYQGTFGNdADh4wvEDIqontzC8HyleBCQ+FM9QDsL9uBVlZmgtzIXfRkK3UyXcah27yE7xK+9ZnxNS/2TSQ5zSiqYc=</c2pa:manifest></metadata></svg>

@@ -5,7 +5,9 @@ The web front end and the database run on **Google Cloud (Firebase)**; the API, 
 storage and the event-driven thumbnail function run on **AWS**.
 
 **Live app:** https://cloud-gallery-hupb7r.web.app  
-**Demo video:** _link to be added (YouTube unlisted / Google Drive)_
+**Demo video:** [Watch on Google Drive](https://drive.google.com/file/d/19LdIi7xkLmb9up3J7qR2dbdXXJjJR6BD/view?usp=sharing)
+
+![Architecture diagram](docs/architecture.png)
 
 ## Architecture
 
